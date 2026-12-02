@@ -1,111 +1,224 @@
-body{
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
     margin: 0;
-    background-image: url("background.jpg");
-    background-size: cover;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: #f6dff0;
     font-family: 'Mochiy Pop One', sans-serif;
     color: #602d55;
 }
-section{
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: url("background.jpg") center / cover no-repeat;
+}
+
+section {
     display: flex;
-    width: 100%;
-    height: 100vh;
-    overflow: hidden;
     justify-content: center;
     align-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
     text-align: center;
 }
-div{
+
+#slider-wrapper {
+    --gap: 20px;
+    --per-view: 3;
     display: flex;
-    transition: transform 0.5 ease;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 1400px;
 }
-.bundle{
-    flex: 0 0 calc(33.333% - 30px);
-    margin: 15px;
-    box-sizing: border-box;
+
+#slider {
+    display: flex;
+    flex: 1 1 0;
+    order: 1;
+    min-width: 0;
+    gap: var(--gap);
+    padding: 20px 12px 40px;
+    scroll-padding-inline: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+#slider::-webkit-scrollbar {
+    display: none;
+}
+
+#slider:focus-visible {
+    outline: 3px solid #8d9fdb;
+    outline-offset: -3px;
+    border-radius: 30px;
+}
+
+.bundle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 0 0 calc((100% - var(--gap) * (var(--per-view) - 1)) / var(--per-view));
+    min-width: 0;
+    padding: clamp(15px, 3vw, 20px);
     border: 2px solid transparent;
-    max-width: 400px;
-    background-image: 
+    border-radius: clamp(28px, 6vw, 50px);
+    background-image:
         radial-gradient(circle at 50% 0%, #ffbeda 50%, #00faff 100%),
         linear-gradient(135deg, #ff007f 0%, #00faff 100%);
     background-origin: border-box;
     background-clip: padding-box, border-box;
-    border-radius: 50px;
-    padding: 20px;
-    box-sizing: border-box;
     box-shadow: 0 10px 30px rgba(96, 45, 85, 0.2);
+    scroll-snap-align: start;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-input[type="button"]{
-    background-color: #c3b1f1;
-    border: none;
-    color: #602d55;
-    padding: 10px;
-    border-radius: 20px;
-    font-family: 'Mochiy Pop One', sans-serif;
-    cursor: pointer;
+
+.bundle h2 {
+    margin: 0.5rem 0 0;
+    font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+    font-weight: normal;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
 }
-input[type="button"]:hover{
+
+.bundle ul {
+    flex: 1 1 auto;
+    width: 100%;
+    margin: 1rem 0;
+    padding-left: 1.2rem;
+    text-align: left;
+    font-size: clamp(0.9rem, 1.6vw, 1rem);
+    line-height: 1.5;
+}
+
+.buy {
+    display: inline-block;
+    padding: 0.7rem 1.5rem;
+    border-radius: 20px;
+    background-color: #c3b1f1;
+    color: #602d55;
+    font-family: inherit;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.buy:hover,
+.buy:focus-visible {
     background-color: #8d9fdb;
 }
-.bundle ul{
-    text-align: left;
+
+.buy:focus-visible,
+.slider-button:focus-visible {
+    outline: 3px solid #602d55;
+    outline-offset: 3px;
 }
-.bundle:hover{
-    transform: translateY(-10px);
-    box-shadow: 0 15px 35px rgba(96, 45, 85, 0.4);
-}
-tr {
-    width: auto;
-}
-#slider {
-    display: flex;
-    width: 95%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    justify-content: flex-start;
-    align-items: stretch;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-}
-#slider::-webkit-scrollbar {
-    display: none;
-}
-#slider-wrapper{
-    display: flex;
-    padding: 0 10px;
-}
+
 .slider-button {
-    background: transparent;
-    border: none;
+    flex: 0 0 auto;
+    width: clamp(40px, 6vw, 80px);
     padding: 0;
+    border: none;
+    background: transparent;
     cursor: pointer;
-    max-width:10%;
-    position:relative; 
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity 0.2s ease;
 }
+
 .slider-button img {
+    display: block;
     width: 100%;
-    height: 100%;
-    object-fit: contain;
+    height: auto;
 }
-@media screen and (max-width: 768px) {
-    .bundle {
-        flex: 0 0 calc(100% - 30px); 
-        min-width: 260px;
-        padding: 15px;
+
+.slider-button.prev {
+    order: 0;
+    transform: scaleX(-1);
+}
+
+.slider-button.next {
+    order: 2;
+}
+
+.slider-button:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+@media (hover: hover) {
+    .bundle:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(96, 45, 85, 0.4);
     }
-    
+}
+
+@media (max-width: 1024px) {
+    #slider-wrapper {
+        --per-view: 2;
+    }
+}
+
+@media (max-width: 640px) {
+    #slider-wrapper {
+        --per-view: 1;
+        --gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0 2rem;
+    }
+
+    #slider {
+        order: 0;
+        flex: 1 0 100%;
+        padding: 12px 8px 24px;
+        scroll-padding-inline: 8px;
+    }
+
     .slider-button {
-        max-width: 15%; 
-        min-width: 35px;
+        width: 48px;
     }
-    
-    .bundle h1 {
-        font-size: 1.4rem;
+
+    .slider-button.prev {
+        order: 1;
     }
-    
-    .bundle ul {
-        font-size: 0.9rem;
+
+    .slider-button.next {
+        order: 2;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #slider {
+        scroll-behavior: auto;
+    }
+
+    .bundle,
+    .buy,
+    .slider-button {
+        transition: none;
+    }
+
+    .bundle:hover {
+        transform: none;
     }
 }
